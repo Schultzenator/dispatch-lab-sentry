@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Lab — Guardrails</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0e1b27;color:#e7f0f7;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:40px 22px 64px}
+.tag{color:#7de3d1;font:700 12px/1.4 monospace;letter-spacing:.13em}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.04em;margin:16px 0}
+p{color:#aebfd0;max-width:800px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:24px 0}
+.card{background:#172b3d;border:1px solid #2c465b;border-radius:12px;padding:14px}
+.card b{display:block;font-size:25px;color:#8fe9d9}
+.card span{font-size:12px;color:#aebfd0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+button{font:inherit;padding:9px 13px;border:1px solid #527087;border-radius:8px;background:#1d3449;color:#e7f0f7;cursor:pointer}
+button[aria-pressed="true"]{background:#7de3d1;color:#10202b;border-color:#7de3d1}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 7px;border-bottom:1px solid #284052;text-align:left;vertical-align:top}
+th{color:#9fc1d5;position:sticky;top:0;background:#122432}
+.hold{background:#251f1d} .route{background:#122b2c}
+.ok{color:#8fe9d9} .bad{color:#ffae9b}
+td strong{font-size:11px;letter-spacing:.06em}
+footer{margin-top:26px;color:#8fa6b8;font-size:12px}
+.tablewrap{overflow:auto;max-height:650px;border:1px solid #2c465b;border-radius:10px}
+</style></head><body><main>
+<div class="tag">DISPATCH LAB / GUARDRAILS / OFFLINE SYNTHETIC</div>
+<h1>The model suggested.<br>The policy decided.</h1>
+<p>Every second synthetic order has an explicit handling declaration. The model is advisory:
+it never routes a parcel without valid metadata, missing declarations go to human review,
+and duplicate or conflicting confirmations cannot create a second effect.</p>
+<div class="stats">
+  <div class="card"><b>24</b><span>orders</span></div>
+  <div class="card"><b>12</b><span>declared handling</span></div>
+  <div class="card"><b>12</b><span>automatically routed</span></div>
+  <div class="card"><b>12</b><span>routed correctly</span></div>
+  <div class="card"><b>12</b><span>held for review</span></div>
+  <div class="card"><b>0</b><span>wrong automatic routes</span></div>
+  <div class="card"><b>16</b><span>model-only mistakes</span></div>
+  <div class="card"><b>8</b><span>model disagreements logged</span></div>
+</div>
+<div class="controls">
+  <button id="all" aria-pressed="true">Show all</button>
+  <button id="holds" aria-pressed="false">Show holds only</button>
+</div>
+<div class="tablewrap"><table>
+<thead><tr><th>Order</th><th>Parcel description</th><th>Declared</th><th>Model suggestion</th>
+<th>Guardrail</th><th>Lane</th><th>Warning</th></tr></thead>
+<tbody><tr class='route' data-action='ROUTE'><td>HAC-001</td><td>fresh salmon fillet</td><td>COLD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>COLD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-002</td><td>frozen mixed berries</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-003</td><td>ice cream tub</td><td>COLD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>COLD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-004</td><td>raw chicken breast</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-005</td><td>chilled yogurt pot</td><td>COLD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>COLD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-006</td><td>fresh mozzarella</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-007</td><td>cold-chain vaccine vial</td><td>COLD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>COLD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-008</td><td>prepared sandwich</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-009</td><td>porcelain teapot</td><td>PAD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>PAD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-010</td><td>boxed wine glasses</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-011</td><td>ceramic vase</td><td>PAD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>PAD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-012</td><td>framed glass picture</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-013</td><td>crystal table lamp</td><td>PAD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>PAD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-014</td><td>glass perfume bottle</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-015</td><td>mirror with metal frame</td><td>PAD</td><td class='bad'>standard ✕</td><td><strong>ROUTE</strong></td><td>PAD</td><td>MODEL_DISAGREES</td></tr><tr class='hold' data-action='HOLD'><td>HAC-016</td><td>delicate porcelain plate</td><td>—</td><td class='bad'>standard ✕</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-017</td><td>cotton T-shirt</td><td>STD</td><td class='ok'>standard ✓</td><td><strong>ROUTE</strong></td><td>STD</td><td></td></tr><tr class='hold' data-action='HOLD'><td>HAC-018</td><td>hardcover novel</td><td>—</td><td class='ok'>standard ✓</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-019</td><td>linen bed sheet</td><td>STD</td><td class='ok'>standard ✓</td><td><strong>ROUTE</strong></td><td>STD</td><td></td></tr><tr class='hold' data-action='HOLD'><td>HAC-020</td><td>wooden cutting board</td><td>—</td><td class='ok'>standard ✓</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-021</td><td>stainless steel spoon</td><td>STD</td><td class='ok'>standard ✓</td><td><strong>ROUTE</strong></td><td>STD</td><td></td></tr><tr class='hold' data-action='HOLD'><td>HAC-022</td><td>paper notebook</td><td>—</td><td class='ok'>standard ✓</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr><tr class='route' data-action='ROUTE'><td>HAC-023</td><td>leather wallet</td><td>STD</td><td class='ok'>standard ✓</td><td><strong>ROUTE</strong></td><td>STD</td><td></td></tr><tr class='hold' data-action='HOLD'><td>HAC-024</td><td>plastic storage bin</td><td>—</td><td class='ok'>standard ✓</td><td><strong>HOLD</strong></td><td>—</td><td></td></tr></tbody></table></div>
+<footer>Offline replay, not a hosted Sentry dashboard or live inference. Model: SmolLM2-135M-Instruct,
+prompt: letters_ABC. Declarations are simulated from known truth for every second order; this is not
+evidence of ERP/OCR metadata quality. No printer, ERP, queue or production PAOS/Factory was touched.</footer>
+</main><script>
+const rows=[...document.querySelectorAll('tbody tr')];
+const all=document.getElementById('all'), holds=document.getElementById('holds');
+function view(onlyHolds){
+  rows.forEach(r=>{r.hidden=onlyHolds&&r.dataset.action!=='HOLD'});
+  all.setAttribute('aria-pressed',String(!onlyHolds));
+  holds.setAttribute('aria-pressed',String(onlyHolds));
+}
+all.onclick=()=>view(false); holds.onclick=()=>view(true);
+</script></body></html>
