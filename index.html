@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Lab — Sentry Agent Tracing demo</title>
+<style>body{background:#0e1b27;color:#e7f0f7;font:16px/1.6 system-ui,sans-serif;margin:0}main{max-width:920px;margin:0 auto;padding:40px 22px 64px}a{color:#7de3d1}h1{font-size:clamp(30px,5vw,50px);line-height:1.05;letter-spacing:-.04em}code{background:#172b3d;padding:2px 6px;border-radius:6px}.card{background:#172b3d;border:1px solid #2c465b;border-radius:12px;padding:18px;margin:16px 0}.muted{color:#aebfd0}</style></head>
+<body><main>
+<p style="color:#7de3d1;font:700 12px monospace;letter-spacing:.13em">DISPATCH LAB / SENTRY AGENT TRACING CHALLENGE</p>
+<h1>Eight labels printed.<br>Did they reach the right boxes?</h1>
+<p>An AI agent routes synthetic parcels to packing services with a local SmolLM2-135M-Instruct model and executes a tool per parcel. Real Sentry Agent Tracing showed the model's guesses were not the only problem: joining replies by position attached the right labels to the wrong parcels.</p>
+<div class="card"><h2>Demo</h2><p><a href="dispatch-lab-offline-demo.html">Open the offline DispatchLab demo</a> — reorder tool replies (in order / swap 2↔6 / shuffle) and watch by-position vs by-ID joins.</p><p><a href="guardrails-demo.html">Open the guardrails demo</a> — the model suggests, the policy decides; missing declarations go to HOLD.</p></div>
+<div class="card"><h2>Real Sentry traces</h2><p>Sentry project <code>dispatch-lab</code> (organization hacaton). Screenshots are in <a href="https://github.com/Schultzenator/dispatch-lab-sentry/tree/master/screenshots">screenshots/</a>.</p><p class="muted">24 batches × 8 parcels · 18 distinct model calls · 1,259 input tokens · 18 output tokens · 192 tool calls (chill 182, protect 10, standard 0). By-position join: 215/576 labels attached to the wrong parcel; by-ID join: 0/576. Model-only semantic error rate: 443/576 → 363/576.</p></div>
+<div class="card"><h2>Code</h2><p><a href="https://github.com/Schultzenator/dispatch-lab-sentry">github.com/Schultzenator/dispatch-lab-sentry</a></p></div>
+<p class="muted">Synthetic data only. No real customers, parcels, printers, or production systems were touched. A 135M-parameter local model; not a benchmark of larger models.</p>
+</main></body></html>
